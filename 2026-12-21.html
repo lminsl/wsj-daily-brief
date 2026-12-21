@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/wsj-daily-brief/" />
+    <title>WSJ Korean Morning Brief</title>
+    <link rel="icon" href="/wsj-daily-brief/app-icon.svg" />
+    <link rel="apple-touch-icon" href="/wsj-daily-brief/apple-touch-icon.png" />
+    <style>:root {
+  color: #111;
+  background: #fff;
+  font-family: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", "Source Han Serif K", Georgia, serif;
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+}
+
+a,
+button {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  color: #0274b6;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.wsj-page {
+  width: min(100%, 900px);
+  margin: 0 auto;
+  padding: 0 18px 56px;
+}
+
+.ticker {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  border-bottom: 1px solid #d9d9d9;
+  padding: 7px 0;
+  color: #333;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.ticker a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: baseline;
+}
+
+.ticker span {
+  color: #555;
+}
+
+.ticker strong {
+  font-weight: 700;
+}
+
+.ticker em {
+  font-style: normal;
+}
+
+.ticker .up em {
+  color: #17823b;
+}
+
+.ticker .down em {
+  color: #b3261e;
+}
+
+.site-header {
+  border-bottom: 1px solid #111;
+}
+
+.utility-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 38px;
+  border-bottom: 1px solid #ececec;
+  color: #333;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+}
+
+.utility-row button {
+  min-height: 32px;
+  padding: 0 8px;
+  font-weight: 700;
+}
+
+.utility-row nav {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  overflow-x: auto;
+}
+
+.masthead {
+  display: block;
+  padding: 22px 0 12px;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 7vw, 5.6rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.88;
+}
+
+.date-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 0 12px;
+  color: #555;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", Arial, Helvetica, sans-serif;
+  font-size: 0.74rem;
+}
+
+.archive-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  overflow-x: auto;
+  border-top: 1px solid #ececec;
+  padding: 8px 0;
+  color: #555;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", Arial, Helvetica, sans-serif;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.archive-nav a {
+  border: 1px solid #d6d6d6;
+  padding: 4px 8px;
+}
+
+.archive-nav a.active {
+  border-color: #111;
+  color: #111;
+  font-weight: 800;
+}
+
+.section-nav {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  overflow-x: auto;
+  border-top: 1px solid #ececec;
+  padding: 9px 0;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.article-flow {
+  padding-top: 18px;
+}
+
+.flow-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid #111;
+  padding-bottom: 8px;
+}
+
+.flow-heading h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.flow-heading p {
+  margin: 0;
+  color: #555;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: right;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.article-list {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.article-list > li {
+  border-bottom: 1px solid #d6d6d6;
+}
+
+.story-item {
+  min-width: 0;
+  padding: 18px 0 20px;
+}
+
+.story-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 9px;
+  margin-bottom: 8px;
+  color: #555;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", Arial, Helvetica, sans-serif;
+  font-size: 0.74rem;
+  line-height: 1.25;
+}
+
+.story-number {
+  color: #111;
+  font-weight: 900;
+}
+
+.section-chip {
+  border-left: 1px solid #c9c9c9;
+  padding-left: 9px;
+  font-weight: 700;
+}
+
+.label {
+  color: #b3261e;
+  font-weight: 900;
+}
+
+.comments {
+  color: #666;
+}
+
+.duration {
+  color: #666;
+  font-weight: 700;
+}
+
+.comments::before {
+  content: "댓글 ";
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  max-width: 760px;
+  font-family: "Noto Serif KR", "AppleMyungjo", "Nanum Myeongjo", Georgia, serif;
+  font-size: clamp(1.38rem, 3.2vw, 2.12rem);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.16;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+p {
+  max-width: 720px;
+  margin-top: 8px;
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.48;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.media-frame {
+  position: relative;
+  max-width: 660px;
+  margin-top: 13px;
+  background: #f2f2f2;
+}
+
+.media-frame img {
+  aspect-ratio: 16 / 9;
+}
+
+.media-frame span {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  min-width: 42px;
+  padding: 3px 6px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.english-block {
+  max-width: 720px;
+  margin-top: 9px;
+}
+
+.related-links {
+  display: grid;
+  gap: 8px;
+  max-width: 720px;
+  margin: 12px 0 0;
+  border-top: 1px solid #d6d6d6;
+  padding: 11px 0 0 18px;
+}
+
+.related-links li {
+  padding-left: 2px;
+  color: #111;
+}
+
+.related-links a {
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.related-links small {
+  margin-top: 3px;
+}
+
+small {
+  display: block;
+  color: #666;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+}
+
+small + small {
+  margin-top: 5px;
+}
+
+@media (max-width: 720px) {
+  .wsj-page {
+    padding-inline: 13px;
+  }
+
+  .utility-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 6px 0;
+  }
+
+  .utility-row nav {
+    justify-content: flex-start;
+  }
+
+  .masthead {
+    padding-top: 14px;
+    font-size: clamp(2.15rem, 12vw, 3.35rem);
+  }
+
+  .date-row {
+    display: grid;
+  }
+
+  .section-nav {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .archive-nav {
+    justify-content: flex-start;
+  }
+
+  .flow-heading {
+    display: grid;
+    gap: 4px;
+  }
+
+  .flow-heading p {
+    text-align: left;
+  }
+
+  .story-item {
+    padding: 16px 0 18px;
+  }
+
+  h2 {
+    font-size: 1.38rem;
+    line-height: 1.2;
+  }
+
+  p {
+    font-size: 0.96rem;
+  }
+}
+</style>
+  </head>
+  <body>
+    <main class="wsj-page">
+      <section class="ticker" aria-label="Market snapshot"></section>
+      <header class="site-header">
+        <div class="utility-row">
+          <button type="button">영문판(English)</button>
+          <nav aria-label="Tools">
+            <a>지면판(Print)</a>
+            <a>동영상(Video)</a>
+            <a>음성(Audio)</a>
+            <a>속보</a>
+            <a>퍼즐</a>
+          </nav>
+        </div>
+        <a class="masthead" href="https://www.wsj.com/" target="_blank" rel="noreferrer">The Wall Street Journal</a>
+        <div class="date-row">
+          <span>Monday, December 21, 2026</span>
+          <span>WSJ.com 첫 화면 순서를 한국어로 옮김</span>
+        </div>
+        <nav class="archive-nav" aria-label="Saved editions">
+    <a class="active" href="/">최신판</a>
+    <a class="active" href="/2026-12-21">2026-12-21</a><a class="" href="/2026-12-19">2026-12-19</a><a class="" href="/2026-12-17">2026-12-17</a><a class="" href="/2026-12-16">2026-12-16</a><a class="" href="/2026-12-15">2026-12-15</a><a class="" href="/2026-12-14">2026-12-14</a><a class="" href="/2026-12-13">2026-12-13</a><a class="" href="/2026-12-08">2026-12-08</a><a class="" href="/2026-12-07">2026-12-07</a><a class="" href="/2026-12-06">2026-12-06</a><a class="" href="/2026-12-05">2026-12-05</a><a class="" href="/2026-12-04">2026-12-04</a><a class="" href="/2026-12-03">2026-12-03</a><a class="" href="/2026-12-02">2026-12-02</a><a class="" href="/2026-12-01">2026-12-01</a><a class="" href="/2026-11-30">2026-11-30</a><a class="" href="/2026-11-23">2026-11-23</a><a class="" href="/2026-11-22">2026-11-22</a><a class="" href="/2026-11-21">2026-11-21</a><a class="" href="/2026-11-20">2026-11-20</a><a class="" href="/2026-11-19">2026-11-19</a><a class="" href="/2026-11-18">2026-11-18</a><a class="" href="/2026-11-17">2026-11-17</a><a class="" href="/2026-11-16">2026-11-16</a><a class="" href="/2026-11-15">2026-11-15</a><a class="" href="/2026-11-14">2026-11-14</a><a class="" href="/2026-11-12">2026-11-12</a><a class="" href="/2026-11-11">2026-11-11</a><a class="" href="/2026-11-10">2026-11-10</a><a class="" href="/2026-11-07">2026-11-07</a><a class="" href="/2026-11-06">2026-11-06</a><a class="" href="/2026-10-22">2026-10-22</a><a class="" href="/2026-10-21">2026-10-21</a><a class="" href="/2026-10-20">2026-10-20</a><a class="" href="/2026-10-16">2026-10-16</a><a class="" href="/2026-10-15">2026-10-15</a><a class="" href="/2026-10-14">2026-10-14</a><a class="" href="/2026-10-13">2026-10-13</a><a class="" href="/2026-10-12">2026-10-12</a><a class="" href="/2026-10-11">2026-10-11</a><a class="" href="/2026-10-08">2026-10-08</a><a class="" href="/2026-10-07">2026-10-07</a><a class="" href="/2026-10-06">2026-10-06</a><a class="" href="/2026-10-05">2026-10-05</a><a class="" href="/2026-10-04">2026-10-04</a><a class="" href="/2026-10-03">2026-10-03</a><a class="" href="/2026-10-02">2026-10-02</a><a class="" href="/2026-10-01">2026-10-01</a><a class="" href="/2026-09-30">2026-09-30</a><a class="" href="/2026-09-29">2026-09-29</a><a class="" href="/2026-09-28">2026-09-28</a><a class="" href="/2026-09-27">2026-09-27</a><a class="" href="/2026-09-25">2026-09-25</a><a class="" href="/2026-09-24">2026-09-24</a><a class="" href="/2026-09-23">2026-09-23</a><a class="" href="/2026-09-21">2026-09-21</a><a class="" href="/2026-09-20">2026-09-20</a><a class="" href="/2026-09-16">2026-09-16</a><a class="" href="/2026-09-12">2026-09-12</a><a class="" href="/2026-09-11">2026-09-11</a><a class="" href="/2026-09-10">2026-09-10</a><a class="" href="/2026-09-09">2026-09-09</a><a class="" href="/2026-09-08">2026-09-08</a><a class="" href="/2026-09-07">2026-09-07</a><a class="" href="/2026-09-06">2026-09-06</a><a class="" href="/2026-09-05">2026-09-05</a><a class="" href="/2026-09-04">2026-09-04</a><a class="" href="/2026-09-03">2026-09-03</a><a class="" href="/2026-09-02">2026-09-02</a><a class="" href="/2026-09-01">2026-09-01</a><a class="" href="/2026-08-31">2026-08-31</a><a class="" href="/2026-08-30">2026-08-30</a><a class="" href="/2026-08-29">2026-08-29</a><a class="" href="/2026-08-28">2026-08-28</a><a class="" href="/2026-08-27">2026-08-27</a><a class="" href="/2026-08-26">2026-08-26</a><a class="" href="/2026-08-25">2026-08-25</a><a class="" href="/2026-08-24">2026-08-24</a><a class="" href="/2026-08-23">2026-08-23</a><a class="" href="/2026-08-22">2026-08-22</a><a class="" href="/2026-08-20">2026-08-20</a><a class="" href="/2026-08-19">2026-08-19</a><a class="" href="/2026-08-18">2026-08-18</a><a class="" href="/2026-08-17">2026-08-17</a><a class="" href="/2026-08-16">2026-08-16</a><a class="" href="/2026-08-15">2026-08-15</a><a class="" href="/2026-08-14">2026-08-14</a><a class="" href="/2026-08-13">2026-08-13</a><a class="" href="/2026-08-12">2026-08-12</a><a class="" href="/2026-08-11">2026-08-11</a><a class="" href="/2026-08-10">2026-08-10</a><a class="" href="/2026-08-09">2026-08-09</a><a class="" href="/2026-08-08">2026-08-08</a><a class="" href="/2026-08-07">2026-08-07</a><a class="" href="/2026-08-06">2026-08-06</a><a class="" href="/2026-08-05">2026-08-05</a>
+  </nav>
+        <nav class="section-nav" aria-label="WSJ sections">
+          <a>세계</a><a>미국</a><a>기업</a><a>시장</a><a>기술</a><a>오피니언</a><a>문화</a><a>부동산</a><a>스포츠</a>
+        </nav>
+      </header>
+      <section class="article-flow" aria-labelledby="article-flow-title">
+        <div class="flow-heading">
+          <h1 id="article-flow-title">전체 기사</h1>
+          <p>WSJ.com 첫 화면 순서 그대로</p>
+        </div>
+        <ol class="article-list">
+          <li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">01</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+      <span class="comments">207</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/tech/nvidia-huang-china-chips-d2f68aa5?mod=mhp" target="_blank" rel="noreferrer">Nvidia, 규정 준수 절차를 편법으로 처리하고 규제를 우회해 중국에서 대박을 터뜨렸다</a></h2>
+    <p>동남아 시장의 실적은 그저 그랬지만, Nvidia가 중국과의 연계가 뻔히 드러나는 고객들에 대한 판매를 대폭 늘리면서 상황이 달라졌다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Nvidia Struck Gold in China With Compliance Shortcuts and Workarounds</small>
+      <small>The Southeast Asia market was just so-so until Nvidia supercharged sales to customers with barely concealed ties to China.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-46657346?width=600&amp;height=600" alt="Nvidia Struck Gold in China With Compliance Shortcuts and Workarounds" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">02</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/finance/investing/warning-signs-in-ai-debt-are-making-stock-investors-nervous-5a7c4515?mod=mhp" target="_blank" rel="noreferrer">AI 부채의 경고 신호에 주식 투자자들이 긴장한다</a></h2>
+    <p>채권의 높은 가산금리(yield premiums)는 투자 호황이 붕괴로 이어질 위험을 반영한다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Warning Signs in AI Debt Are Making Stock Investors Nervous</small>
+      <small>Elevated yield premiums on bonds are reflecting the risk that an investment boom is turning into a bust.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-33383375?width=600&amp;height=600&amp;size=1" alt="Yield premium on 10-year bonds" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">03</span>
+      <span class="section-chip">주요 기사</span>
+
+      <span class="label">실시간(live)</span>
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-21-2026?mod=mhp" target="_blank" rel="noreferrer">기술주, 상승세를 이어갈 전망이다</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Tech Stocks Look Poised to Extend Rally</small>
+
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">04</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/tech/ai/openai-will-have-to-walk-an-ipo-tightrope-in-2027-b31fe020?mod=mhp" target="_blank" rel="noreferrer">OpenAI, 2027년 IPO에서 줄타기를 해야 한다</a></h2>
+    <p>투자은행가들은 ChatGPT 개발사가 2분기에 상장할 것으로 예상하지만, 일부 투자자의 생각은 다르다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>OpenAI Will Have to Walk an IPO Tightrope in 2027</small>
+      <small>Bankers expect the ChatGPT maker to go public in the second quarter, but some investors have other thoughts.</small>
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">05</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+      <span class="comments">175</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/politics/policy/trumps-florida-escape-offers-little-distance-from-his-washington-problems-537a8c3a?mod=mhp" target="_blank" rel="noreferrer">도널드 트럼프(Donald Trump), Florida로 떠나도 Washington의 문제에서 벗어나지 못한다</a></h2>
+    <p>대통령은 겹겹이 쌓이는 정치적 문제에 대응하면서 참모들에게 정적에 대한 반격을 촉구하고 있다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Trump’s Florida Escape Offers Little Distance From His Washington Problems</small>
+      <small>The president is grappling with compounding political problems and pressing aides to hit back at his opponents.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-76486439?width=600&amp;height=600" alt="Trump’s Florida Escape Offers Little Distance From His Washington Problems" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">06</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+      <span class="comments">37</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/business/retail/how-toys-r-us-rose-from-the-ashes-of-the-zombie-retailers-6fc05ba3?mod=mhp" target="_blank" rel="noreferrer">Toys ‘R’ Us는 어떻게 좀비 유통업체들의 잿더미에서 부활했나</a></h2>
+    <p>파산 이후 Toys ‘R’ Us는 장난감과 수집품을 구매하는 성인들을 공략하며 오프라인 매장을 빠르게 늘리고 있다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>How Toys ‘R’ Us Rose From the Ashes of the Zombie Retailers</small>
+      <small>After bankruptcy, the chain is rapidly expanding its bricks-and-mortar presence by appealing to adults buying toys and collectibles.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-37878783?width=600&amp;height=600" alt="How Toys ‘R’ Us Rose From the Ashes of the Zombie Retailers" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">07</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/sports/see-how-ai-is-making-chess-faster-wilder-and-more-popular-than-ever-39767572?mod=mhp" target="_blank" rel="noreferrer">AI는 어떻게 체스를 그 어느 때보다 인기 있게 만들었나</a></h2>
+    <p>AI가 체스를 망칠 것이라는 예상과 달리, 많은 경기가 더 빠르고 창의적으로 바뀌었다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>See How AI Has Made Chess More Popular Than Ever</small>
+      <small>Artificial intelligence was expected to ruin the game. Instead, many matches have become more speedy and creative.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://m.wsj.net/video-atmo/20261218/4f07f9e8-b0f8-435e-8d42-71dc5d3bf510/1/87b299c4-c2ea-4620-9320-fcf7f11a72be_1000x562.jpg" alt="Atmospheric video preview" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">08</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+      <span class="comments">29</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/arts-culture/music/frankie-valli-singer-in-the-four-seasons-and-one-of-the-jersey-boys-dies-at-92-2a26e516?mod=mhp" target="_blank" rel="noreferrer">Four Seasons의 가수이자 ‘Jersey Boys’ 중 한 명인 프랭키 밸리(Frankie Valli), 92세로 별세했다</a></h2>
+    <p>그는 두왑 화음과 Sherry, Can’t Take My Eyes Off You 같은 히트곡으로 알려졌다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Frankie Valli, Singer in the Four Seasons and One of the ‘Jersey Boys,’ Dies at 92</small>
+      <small>He was known for his doo-wop harmonies and hits including “Sherry” and “Can’t Take My Eyes Off You.”</small>
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">09</span>
+      <span class="section-chip">주요 기사</span>
+      <span class="label">EXCLUSIVE</span>
+
+
+
+      <span class="comments">203</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/politics/rfk-jr-is-lining-up-behind-jd-vance-for-2028-be2298af?mod=mhp" target="_blank" rel="noreferrer">로버트 F. 케네디 주니어(Robert F. Kennedy Jr.), 2028년을 앞두고 J.D. 밴스(JD Vance) 지지로 기운다</a></h2>
+    <p>보건장관은 주변에 다음 대선에 출마할 뜻이 없다고 말했다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>RFK Jr. Is Lining Up Behind JD Vance for 2028</small>
+      <small>The Health secretary has told others he doesn’t intend to run for president in the next election.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-36145700?width=600&amp;height=600" alt="RFK Jr. Is Lining Up Behind JD Vance for 2028" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">10</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/politics/policy/meet-the-36-year-old-former-trump-body-man-tapping-young-mens-anger-cbb1b7b7?mod=mhp" target="_blank" rel="noreferrer">젊은 남성들의 분노를 파고드는 36세의 전 도널드 트럼프(Donald Trump) 수행비서</a></h2>
+    <p>주말 Turning Point 행사에서 존 매켄티(John McEntee)가 열광적인 환영을 받으면서, 닉 푸엔테스(Nick Fuentes)의 지지를 받는 그를 둘러싼 우려가 커지고 있다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Meet the 36-Year-Old Former Trump ‘Body Man’ Tapping Young Men’s Anger</small>
+      <small>John McEntee’s boisterous reception at this weekend’s Turning Point conference is stirring concerns about his support from Nick Fuentes.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-97725119?width=600&amp;height=600" alt="Meet the 36-Year-Old Former Trump ‘Body Man’ Tapping Young Men’s Anger" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">11</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/health/rfk-jr-health-food-policy-a1483658?mod=mhp" target="_blank" rel="noreferrer">로버트 F. 케네디 주니어(Robert F. Kennedy Jr.)가 바꾼 보건정책과 벽에 부딪힌 지점들</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>All the Ways RFK Jr. Has Changed Health Policy—and Where He’s Hit a Wall</small>
+
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">12</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+      <span class="comments">99</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/tech/ai/the-pleas-to-rein-in-ai-keep-coming-no-one-can-agree-on-how-86d2f3ec?mod=mhp" target="_blank" rel="noreferrer">AI를 통제하라는 요구는 이어지지만 방법에는 합의가 없다</a></h2>
+    <p>SNL부터 Silicon Valley까지 AI 안전장치를 요구하는 목소리가 대중의 불안을 드러낸다. 기술업계 거물들은 새로운 위험에 대응하는 방법을 두고 다툰다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>The Pleas to Rein In AI Keep Coming. No One Can Agree on How.</small>
+      <small>From “SNL” to Silicon Valley, calls for AI guardrails highlight public angst as tech titans feud over how to protect against novel risks.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-31906665?width=600&amp;height=600" alt="The Pleas to Rein In AI Keep Coming. No One Can Agree on How." /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">13</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+      <span class="comments">72</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/world/europe/armed-standoffs-and-alleged-smears-the-growing-battle-over-corruption-in-ukraine-bcddf206?mod=mhp" target="_blank" rel="noreferrer">무장 대치와 비방 의혹…우크라이나의 부패를 둘러싼 싸움이 격화한다</a></h2>
+    <p>반부패 기관 수장들은 국가의 최고 권력층 일부를 조사하면서 많은 적을 만들었다고 말한다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Armed Standoffs and Alleged Smears: The Growing Battle Over Corruption in Ukraine</small>
+      <small>Anticorruption chiefs say they have made many enemies for looking into the activities of some of the country’s most powerful people.</small>
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">14</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+      <span class="comments">14</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/finance/a-4-billion-buyout-collapsed-in-a-wrangle-over-tougher-scrutiny-of-life-insurers-ed3729ac?mod=mhp" target="_blank" rel="noreferrer">생명보험사 감독 강화 논란에 40억 달러 인수 거래가 무산됐다</a></h2>
+    <p>생명보험사들은 마크 월터(Mark Walter) 관련 조사 이후 감독 강화에 대비하고 있다. “분위기가 확실히 달라지고 있다”는 것이다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>A $4 Billion Buyout Collapsed in a Wrangle Over Tougher Scrutiny of Life Insurers</small>
+      <small>Life insurance firms are bracing for tougher oversight in the wake of the Mark Walter probes: “The tone is definitely changing.”</small>
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">15</span>
+      <span class="section-chip">주요 기사</span>
+
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/business/media/the-biggest-celebrity-divas-are-corporate-mascots-acfe22e8?mod=mhp" target="_blank" rel="noreferrer">가장 까다로운 스타는 기업 마스코트다</a></h2>
+    <p>Geico의 도마뱀, Kool Aid Man, Mr. Clean과 일하고 싶다면 수많은 조건을 감수해야 한다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>The Biggest Celebrity Divas Are Corporate Mascots</small>
+      <small>Want to work with the Geico gecko, Kool Aid Man or Mr. Clean? There are a whole lot of conditions.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-31604291?width=600&amp;height=600" alt="The Biggest Celebrity Divas Are Corporate Mascots" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">16</span>
+      <span class="section-chip">오피니언(Opinion)</span>
+
+
+      <span class="label">오피니언(Opinion)</span>
+
+
+    </div>
+    <div class="story-byline">The Editorial Board</div>
+    <h2><a href="https://www.wsj.com/opinion/kevin-warsh-federal-reserve-fed-put-main-street-d613296d?mod=mhp" target="_blank" rel="noreferrer">서민과 실물경제를 위한 연방준비제도</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>A Federal Reserve for Main Street</small>
+
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://opinion-images.wsj.net/im-88074011/?width=600&amp;size=4&amp;pixel_ratio=3&amp;height=600" alt="" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">17</span>
+      <span class="section-chip">오피니언(Opinion)</span>
+
+
+      <span class="label">오피니언(Opinion)</span>
+
+
+    </div>
+    <div class="story-byline">Matthew Continetti</div>
+    <h2><a href="https://www.wsj.com/opinion/can-trump-save-the-gop-in-2028-609d68b0?mod=mhp" target="_blank" rel="noreferrer">도널드 트럼프(Donald Trump)는 2028년 공화당을 구할 수 있나</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Can Trump Save the GOP in 2028?</small>
+
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://opinion-images.wsj.net/im-36193338" alt="" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">18</span>
+      <span class="section-chip">오피니언(Opinion)</span>
+
+
+      <span class="label">오피니언(Opinion)</span>
+
+
+    </div>
+    <div class="story-byline">Allysia Finley</div>
+    <h2><a href="https://www.wsj.com/opinion/the-mamdani-vance-gospel-of-victimization-101c2b77?mod=mhp" target="_blank" rel="noreferrer">조란 맘다니(Zohran Mamdani)와 J.D. 밴스(JD Vance)의 피해자 서사</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>The Mamdani-Vance Gospel of Victimization</small>
+
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://opinion-images.wsj.net/im-32543389" alt="" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">19</span>
+      <span class="section-chip">오피니언(Opinion)</span>
+
+
+      <span class="label">오피니언(Opinion)</span>
+
+
+    </div>
+    <div class="story-byline">The Editorial Board</div>
+    <h2><a href="https://www.wsj.com/opinion/a-judge-tells-the-marijuana-truth-0ce93d75?mod=mhp" target="_blank" rel="noreferrer">한 판사가 대마초의 진실을 말한다</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>A Judge Tells the Marijuana Truth</small>
+
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://opinion-images.wsj.net/im-77834521/?width=600&amp;size=4&amp;pixel_ratio=3&amp;height=600" alt="" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">20</span>
+      <span class="section-chip">오피니언(Opinion)</span>
+
+
+      <span class="label">오피니언(Opinion)</span>
+
+
+    </div>
+    <div class="story-byline">William E. Oberndorf</div>
+    <h2><a href="https://www.wsj.com/opinion/the-choice-before-gavin-newsom-a49c7026?mod=mhp" target="_blank" rel="noreferrer">개빈 뉴섬(Gavin Newsom) 앞에 놓인 선택</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>The Choice Before Gavin Newsom</small>
+
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://opinion-images.wsj.net/im-47725255/?width=600&amp;size=4&amp;pixel_ratio=3&amp;height=600" alt="" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">21</span>
+      <span class="section-chip">오피니언(Opinion)</span>
+
+
+      <span class="label">오피니언(Opinion)</span>
+
+
+    </div>
+    <div class="story-byline">The Editorial Board</div>
+    <h2><a href="https://www.wsj.com/opinion/censoring-corporations-loses-in-court-0a081afe?mod=mhp" target="_blank" rel="noreferrer">기업 검열에 법원이 제동을 걸었다</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Censoring Corporations Loses in Court</small>
+
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://opinion-images.wsj.net/im-69677744/?width=600&amp;size=4&amp;pixel_ratio=3&amp;height=600" alt="" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">22</span>
+      <span class="section-chip">Morning Catch-Up</span>
+
+
+
+
+      <span class="comments">3</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/world/china/dune-crosses-a-political-red-line-in-china-with-nod-to-dalai-lama-b20ce419?mod=mhp" target="_blank" rel="noreferrer">Dune, 달라이 라마(Dalai Lama)를 연상시키는 의상으로 중국의 정치적 금기를 건드렸다</a></h2>
+    <p>영화 의상 디자이너가 티모테 샬라메(Timothée Chalamet)의 의상 하나를 티베트의 정신적 지도자에게서 영감을 받아 디자인했다고 밝힌 뒤 중국 시사회가 취소됐다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>‘Dune’ Crosses a ‘Political Red Line’ in China With Nod to Dalai Lama</small>
+      <small>The Chinese premiere was canceled after the film’s costume designer said the Tibetan spiritual leader inspired one of Timothée Chalamet’s outfits.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-17015255?width=600&amp;height=600" alt="‘Dune’ Crosses a ‘Political Red Line’ in China With Nod to Dalai Lama" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">23</span>
+      <span class="section-chip">Morning Catch-Up</span>
+
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/world/middle-east/mayhem-at-netanyahu-backed-protests-fuels-fears-of-a-violent-spiral-in-israel-384bbfbb?mod=mhp" target="_blank" rel="noreferrer">베냐민 네타냐후(Benjamin Netanyahu)가 지지한 시위서 소요…이스라엘 폭력 악순환 우려가 커진다</a></h2>
+    <p>토요일 시위는 가디 아이젠코트(Gadi Eisenkot)의 새 정부 출범 이후 최대 규모였다. 혼란 속에 경찰 수십 명이 다쳤다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Mayhem at Netanyahu-Backed Protests Fuels Fears of a Violent Spiral in Israel</small>
+      <small>Saturday’s demonstrations were the largest since Gadi Eisenkot&#39;s new government was sworn in. The disorder left dozens of police officers injured.</small>
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">24</span>
+      <span class="section-chip">Morning Catch-Up</span>
+      <span class="label">EXCLUSIVE</span>
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/tech/cybersecurity/how-artex-became-the-open-source-weapon-for-global-hackers-543613fc?mod=mhp" target="_blank" rel="noreferrer">네트워크를 고치려 만든 AI 도구가 해커들의 무기가 됐다</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>He Built an AI Tool to Fix Networks. Hackers Turned It Into a Weapon.</small>
+
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">25</span>
+      <span class="section-chip">From the Weekend</span>
+
+
+
+
+      <span class="comments">868</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/real-estate/nevada-has-an-abundance-of-empty-landbut-nowhere-to-build-d9041859?mod=mhp" target="_blank" rel="noreferrer">Nevada에는 빈 땅이 넘치지만 집을 지을 곳은 없다</a></h2>
+    <p>6,000만 에이커의 광활한 땅을 가진 Nevada에서 주택을 지을 부지가 부족해지고 있다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Nevada Has an Abundance of Empty Land—but Nowhere to Build</small>
+      <small>Nevada, with 60 million acres of wide-open spaces, is running out of land for housing.</small>
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">26</span>
+      <span class="section-chip">From the Weekend</span>
+
+
+
+
+      <span class="comments">294</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/business/retail/america-is-obsessed-with-protein-these-charts-show-meatpackers-are-missing-out-5fddba49?mod=mhp" target="_blank" rel="noreferrer">미국은 단백질에 열광하지만 육가공업체들은 수혜를 누리지 못한다</a></h2>
+    <p>가격이 오르는데도 주요 육류 소비는 늘고 있다. 하지만 돼지·소·닭을 도축하고 가공하는 기업들은 간신히 버티고 있다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>America Is Obsessed With Protein. These Charts Show Meatpackers Are Missing Out.</small>
+      <small>Consumption of key meats is rising, even as prices swell. Yet the companies that slaughter and process hogs, cattle and chickens are barely scraping by.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-75919805?width=600&amp;height=600&amp;size=1" alt="Average price of meat" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">27</span>
+      <span class="section-chip">From the Weekend</span>
+
+
+
+
+      <span class="comments">131</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/finance/a-crypto-billionaires-sudden-death-has-left-his-fortune-and-company-in-limbo-76f97229?mod=mhp" target="_blank" rel="noreferrer">암호화폐 억만장자의 갑작스러운 죽음에 재산과 회사의 운명이 불투명해졌다</a></h2>
+    <p>Ondo Finance 창업자 네이트 올먼(Nate Allman)의 유산을 둘러싼 다툼으로 가족과 옛 동료, 친구들이 서로 맞서고 있다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>A Crypto Billionaire’s Sudden Death Has Left His Fortune and Company in Limbo</small>
+      <small>The fight over the estate of Ondo Finance founder Nate Allman has pitted his family, former colleagues and friends against one another.</small>
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">28</span>
+      <span class="section-chip">From the Weekend</span>
+
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/world/europe/putin-loves-trumps-latest-peace-gambit-8b63caa4?mod=mhp" target="_blank" rel="noreferrer">블라디미르 푸틴(Vladimir Putin)은 도널드 트럼프(Donald Trump)의 새 평화 승부수를 반기고 유럽은 불안해한다</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Putin Loves Trump’s Latest Peace Gambit—and Europe Is Spooked</small>
+
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">29</span>
+      <span class="section-chip">Health &amp; Wellness</span>
+      <span class="label">HEARD ON THE STREET</span>
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/health/pharma/americas-drugmakers-cant-quit-china-98509730?mod=mhp" target="_blank" rel="noreferrer">미국 제약사들은 중국 의존에서 벗어나지 못한다</a></h2>
+    <p>업계는 더 저렴하고 빠르게 신약을 개발하는 방법을 찾았다. Washington은 이를 더 어렵게 만들려 한다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>America’s Drugmakers Can’t Quit China</small>
+      <small>The industry found a cheaper, faster way to develop drugs. Washington wants to make it harder.</small>
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">30</span>
+      <span class="section-chip">Health &amp; Wellness</span>
+      <span class="label">CLARE ANSBERRY | TURNING POINTS</span>
+
+
+
+      <span class="comments">126</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/health/wellness/why-the-key-to-living-longer-may-be-working-on-your-friendships-3ed8599b?mod=mhp" target="_blank" rel="noreferrer">장수의 열쇠가 우정을 가꾸는 데 있을 수 있는 이유</a></h2>
+    <p>탄탄한 관계를 맺고 유지하는 습관은 더 나은 건강으로 이어질 수 있다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Why the Key to Living Longer May Be Working on Your Friendships</small>
+      <small>The practice of building and maintaining strong relationships can lead to better health outcomes.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-18653746?width=600&amp;height=600" alt="Why the Key to Living Longer May Be Working on Your Friendships" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">31</span>
+      <span class="section-chip">Health &amp; Wellness</span>
+      <span class="label">SUMATHI REDDY | YOUR HEALTH</span>
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/health/healthcare/what-to-know-about-a-newly-approved-blood-test-that-screens-for-cancer-5487b562?mod=mhp" target="_blank" rel="noreferrer">새로 승인된 암 선별 혈액검사에 대해 알아야 할 것들</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>What to Know About a Newly Approved Blood Test that Screens for Cancer</small>
+
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">32</span>
+      <span class="section-chip">Cars</span>
+
+
+
+
+      <span class="comments">1,035</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/business/autos/tesla-cybercab-first-buyers-ed1119ff?mod=mhp" target="_blank" rel="noreferrer">직접 운전할 수도 없는 2만 9,990달러 자동차…Tesla Cybercab의 첫 구매자들</a></h2>
+    <p>소수의 구매자들이 일부 제한 조건 아래 Tesla의 운전대 없는 쿠페를 구매할 기회를 얻었다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>A $29,990 Car You Don’t Even Drive? Meet Tesla’s First Cybercab Buyers</small>
+      <small>A small group of buyers were invited to own the electric-vehicle company’s steering-wheel-free coupe—with some restrictions.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-20069945?width=600&amp;height=600" alt="A $29,990 Car You Don’t Even Drive? Meet Tesla’s First Cybercab Buyers" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">33</span>
+      <span class="section-chip">Cars</span>
+      <span class="label">DAN NEIL | RUMBLE SEAT</span>
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/lifestyle/cars/2027-honda-passport-trailsport-review-7d3d4cca?mod=mhp" target="_blank" rel="noreferrer">Honda 상품기획팀, Passport로 큰 성공을 거뒀다</a></h2>
+
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Honda’s Product Planners Scored a Big Win With the Passport</small>
+
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">34</span>
+      <span class="section-chip">Cars</span>
+
+
+
+
+
+    </div>
+
+    <h2><a href="https://www.wsj.com/articles/i-let-ai-agents-manage-my-portfolio-heres-how-they-did-8429b1dd?mod=mhp" target="_blank" rel="noreferrer">AI 에이전트 팀에 주식 투자금 1,000달러를 맡겼더니 3분의 1을 잃었다</a></h2>
+    <p>에이전트들이 몇 주 동안 내 포트폴리오를 운용했다. 전략은 보수적인 투자부터 과감한 한탕 베팅까지 다양했다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>I Gave a Team of AI Agents $1,000 to Trade Stocks. They Lost a Third of It.</small>
+      <small>The agents managed my portfolio for weeks. Their strategies ranged from conservative to YOLO.</small>
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">35</span>
+      <span class="section-chip">Cars</span>
+      <span class="label">JASON ZWEIG | THE INTELLIGENT INVESTOR</span>
+
+
+
+      <span class="comments">206</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/finance/investing/up-down-up-dont-let-this-manic-stock-market-drive-you-crazy-a8692607?mod=mhp" target="_blank" rel="noreferrer">오르고 내리고 다시 오르는 주식시장에 휘둘리지 말아야 한다</a></h2>
+    <p>투자자들이 예측 불가능한 상황을 이해하려 할 때 급격한 등락은 흔히 나타난다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>Up, Down, Up! Don’t Let This Manic Stock Market Drive You Crazy</small>
+      <small>Sharp swings are typical when investors try to make sense of the unpredictable.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-23852280?width=600&amp;height=600" alt="Up, Down, Up! Don’t Let This Manic Stock Market Drive You Crazy" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">36</span>
+      <span class="section-chip">Year in Review</span>
+
+
+
+
+      <span class="comments">51</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/lifestyle/2026-year-in-culture-objects-quiz-d1455888?mod=mhp" target="_blank" rel="noreferrer">2026년 문화를 상징한 물건들, 얼마나 기억하나</a></h2>
+    <p>올해 화제가 된 페이스트리와 주사 시술, 시계를 눈여겨봤다면 이 퀴즈에 도전해 볼 만하다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>These Objects Defined Culture in 2026. How Many Do You Remember?</small>
+      <small>Take this quiz if you kept track of the year’s viral pastries, injectables and watches.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-53339124?width=600&amp;height=600" alt="These Objects Defined Culture in 2026. How Many Do You Remember?" /></div>
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">37</span>
+      <span class="section-chip">Year in Review</span>
+
+
+
+
+      <span class="comments">15</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/business/biggest-news-stories-2026-artificial-intelligence-iran-war-ee625352?mod=mhp" target="_blank" rel="noreferrer">AI부터 이란 전쟁, 미국 건국 250주년까지…WSJ가 전한 올해의 주요 뉴스</a></h2>
+    <p>올해도 세계 곳곳에서 어느 해 못지않게 큰 성취와 비극이 이어졌다. 올해의 인상적인 사진들과 함께 주요 뉴스를 시간순으로 돌아본다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>This Year’s Biggest Stories, From AI to the Iran War to America’s 250th, as Told by WSJ</small>
+      <small>The world outdid itself, again, with triumph and tragedy. Here’s a timeline of some of the most important news stories, including some of the year’s best photos.</small>
+    </div>
+  </details>
+
+
+  </article></li><li><article class="story-item">
+    <div class="story-kicker">
+      <span class="story-number">38</span>
+      <span class="section-chip">Year in Review</span>
+
+
+
+
+      <span class="comments">24</span>
+    </div>
+
+    <h2><a href="https://www.wsj.com/politics/a-look-back-at-those-who-died-in-2026-e1cb0737?mod=mhp" target="_blank" rel="noreferrer">2026년 세상을 떠난 사람들을 돌아본다</a></h2>
+    <p>돌리 파튼(Dolly Parton)부터 워런 버핏(Warren Buffett)까지 올해 세상을 떠난 주요 인물들을 살펴본다.</p>
+    <details class="english-disclosure">
+    <summary>영어 원문 보기</summary>
+    <div class="english-block" lang="en">
+      <small>A Look Back at Those Who Died in 2026</small>
+      <small>Some of the newsmakers who died during the year, from Dolly Parton to Warren Buffett.</small>
+    </div>
+  </details>
+
+    <div class="media-frame"><img src="https://images.wsj.net/im-95073646?width=600&amp;height=600" alt="A Look Back at Those Who Died in 2026" /></div>
+  </article></li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>
